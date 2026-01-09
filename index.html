@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .search-bar {
+    width: 90%;
+    max-width: 700px;
+    background: #ffffff;
+    border-radius: 40px;
+    padding: 18px 30px;
+    font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    font-size: 26px;
+    color: #000;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.35);
+    border: 3px solid #ff9ecf;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow: hidden;
+  }
+
+  .icon {
+    font-size: 24px;
+    color: #ff6fae;
+  }
+
+  .text {
+    white-space: nowrap;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 28px;
+    background: #ff6fae;
+    margin-left: 4px;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="search-bar">
+  <div class="icon">🔍</div>
+  <div class="text" id="typedText"></div>
+  <div class="cursor"></div>
+</div>
+
+<script>
+  const text = "hassan & maliha";
+  let index = 0;
+  const speed = 120;
+  const target = document.getElementById("typedText");
+
+  function typeText() {
+    if (index < text.length) {
+      target.textContent += text.charAt(index);
+      index++;
+      setTimeout(typeText, speed);
+    }
+  }
+
+  typeText();
+</script>
+
+</body>
+</html>
